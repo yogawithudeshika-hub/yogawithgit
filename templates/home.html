@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome to MyYoga WebApp</h2>
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-messages">
+      {% for category, message in messages %}
+        <p class="flash {{ category }}">{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+{% if username %}
+    <p><strong>Welcome Student - @{{ username }}</strong></p>
+    <div class="buttons">
+        <a class="btn" href="/poses">View Poses</a>
+        <a class="btn" href="/routines">View Routines</a>
+        <a class="btn" href="/faqs">View FAQs</a>
+        <a class="btn" href="/logout">Logout</a>
+    </div>
+{% else %}
+    <p>Discover yoga poses, explore routines, and learn from FAQs to support your practice.</p>
+    <div class="buttons">
+        <a class="btn" href="/poses">View Poses</a>
+        <a class="btn" href="/routines">View Routines</a>
+        <a class="btn" href="/faqs">View FAQs</a>
+        <a class="btn" href="/register">Register</a>
+        <a class="btn" href="/login">Login</a>
+    </div>
+{% endif %}
+
+<style>
+    .flash-messages {
+        margin: 15px auto;
+        max-width: 800px;
+        text-align: center;
+    }
+    .flash {
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+    .flash.success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+    .flash.error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+    .flash.info {
+        background-color: #d1ecf1;
+        color: #0c5460;
+        border: 1px solid #bee5eb;
+    }
+</style>
+{% endblock %}

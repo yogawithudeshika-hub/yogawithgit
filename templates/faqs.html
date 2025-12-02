@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Frequently Asked Questions</h2>
+{% for faq in faqs %}
+  <div class="faq">
+    <p class="question">Q: {{ faq.question }}</p>
+    <p class="answer">A: {{ faq.answer }}</p>
+  </div>
+{% endfor %}
+{% endblock %}

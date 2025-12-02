@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Yoga Poses</h2>
+<ul>
+  {% for pose in poses %}
+    <li><strong>{{ pose.name }}</strong> — {{ pose.category }} ({{ pose.difficulty }})</li>
+  {% endfor %}
+</ul>
+{% endblock %}

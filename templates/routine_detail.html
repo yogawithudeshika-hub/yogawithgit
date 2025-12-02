@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ routine.name }}</h2>
+<p>{{ routine.description }}</p>
+<p><strong>Level:</strong> {{ routine.level }} | <strong>Duration:</strong> {{ routine.duration }} mins</p>
+
+<h3>Poses in this routine:</h3>
+<ol>
+  {% for pose in routine.poses %}
+    <li><strong>{{ pose.name }}</strong> — {{ pose.category }} ({{ pose.difficulty }})</li>
+  {% endfor %}
+</ol>
+{% endblock %}

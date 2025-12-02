@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Yoga Routines</h2>
+<ul>
+  {% for routine in routines %}
+    <li>
+      <a href="/routine/{{ routine.id }}"><strong>{{ routine.name }}</strong></a>
+      — {{ routine.level }} ({{ routine.duration }} mins)
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}
